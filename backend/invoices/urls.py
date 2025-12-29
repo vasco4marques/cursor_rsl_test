@@ -1,0 +1,15 @@
+from django.urls import path, include
+from rest_framework.routers import DefaultRouter
+from .views import InvoiceViewSet, InvoiceLineViewSet, ClosedInvoiceViewSet
+
+router = DefaultRouter()
+router.register(r'invoices', InvoiceViewSet, basename='invoice')
+router.register(r'invoice-lines', InvoiceLineViewSet, basename='invoice-line')
+router.register(r'closed-invoices', ClosedInvoiceViewSet, basename='closed-invoice')
+
+urlpatterns = [
+    path('', include(router.urls)),
+]
+
+
+
